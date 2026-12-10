@@ -5,6 +5,26 @@ draped in velvet and bound by consent.
 
 ## [Unreleased]
 
+## [0.2.6] — 2026-12-10
+
+### Changed
+
+- Raised the Rust reliquary and Python choreographer to the `0.2.6` release sigil.
+- Refreshed dependencies since v0.2.5: Rust lockfile (clap 4.6.10, rand 0.10.5), npm (Next.js
+  16.5.1, js-yaml 5.6.0, minimatch and brace-expansion overrides), and GitHub Actions.
+- Moved runtime floors to Node 26 and Python 3.15.
+
+### Fixed
+
+- Named the release sigil `v0.2.6` so the `v*` trigger and both publish gates align: the `0.2.5` tag
+  failed the `v<version>` check, so crates.io and PyPI never received 0.2.5 (both registries remain
+  at 0.2.4 until this rite).
+
+### Commits since v0.2.5
+
+- Renovate dependency, lockfile, and GitHub Actions updates (#121–#183).
+- Security updates for `minimatch` and `next` shipped via the documentation deployment.
+
 ## [0.2.5] — 2026-10-01
 
 ### Changed
