@@ -18,10 +18,13 @@ on:
       - "**.py"
       - "pyproject.toml"
       - "uv.lock"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/voidlight-ritual.yml"
 jobs:
   dco-check:
-    name: 🧾 DCO Oath Verification
+    # Name must be "signoff" to satisfy the required status check in branch protection
+    name: signoff
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'pull_request' }}
     steps:
