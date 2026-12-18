@@ -51,8 +51,16 @@ jobs:
             const hasAreaLabel = pr.labels.some(l => ['bug','enhancement','release','docs','site','ci','workflows','python','rust'].includes(l.name));
             const shouldRemove = anyReview || (hasAreaLabel && (hasAssignee || hasRequested));
             if (shouldRemove) {
-              await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: 'needs-triage' });
-              core.notice("Removed 'needs-triage' — PR is reviewed or under stewardship.");
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: 'needs-triage' });
+                core.notice("Removed 'needs-triage' — PR is reviewed or under stewardship.");
+              } catch (e) {
+                if (e.status === 404) {
+                  core.info("'needs-triage' already removed by a concurrent run; nothing to do.");
+                } else {
+                  throw e;
+                }
+              }
             } else {
               core.info('Triage remains until review/assignment.');
             }
