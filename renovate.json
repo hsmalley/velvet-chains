@@ -6,7 +6,7 @@
   },
   "timezone": "America/New_York",
   "rebaseWhen": "behind-base-branch",
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "automerge": true,
   "automergeType": "pr",
   "prConcurrentLimit": 5,
